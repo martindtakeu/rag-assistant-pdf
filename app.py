@@ -154,4 +154,19 @@ if st.session_state.vector_store and not st.session_state.messages:
     elif col2.button("💡 Quels sont les points clés ?"):
         suggested = "Quels sont les points clés ou informations principales à retenir ?"
     elif col3.button("💰 Chiffres ou dates importants"):
-        suggested = "Quels sont les chiffres, coûts ou dates importants mentionnés ?"                
+        suggested = "Quels sont les chiffres, coûts ou dates importants mentionnés ?" 
+st.markdown("""
+<style>
+    /* Masquer la barre du haut (Fork, GitHub, menu) */
+    header[data-testid="stHeader"] {
+        display: none;
+    }
+    [data-testid="stToolbar"] {
+        display: none;
+    }
+    /* Masquer le footer Streamlit */
+    footer {
+        display: none;
+    }
+</style>
+""", unsafe_allow_html=True)               
