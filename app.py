@@ -13,10 +13,45 @@ from langchain_core.prompts import ChatPromptTemplate
 load_dotenv()
 
 # Configuration de la page Streamlit
-st.set_page_config(page_title="Assistant IA - Chatbot PDF (RAG)", page_icon="📄")
-st.title("📄 Assistant IA - Chatbot PDF (RAG)")
-st.write("Importe un document PDF et pose-lui des questions. Les réponses sont basées uniquement sur son contenu.")
+st.set_page_config(
+    page_title="DocuMind AI — Assistant PDF",
+    page_icon="✨",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+st.markdown("""
+<style>
+    /* Cacher le menu et le footer Streamlit par défaut */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    
+    /* Arrondir les bulles de chat */
+    [data-testid="stChatMessage"] {
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid #334155;
+    }
+    
+    /* Styliser le titre principal */
+    .main-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #6366F1, #38BDF8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.2rem;
+    }
+    .subtitle {
+        color: #94A3B8;
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+    }
+</style>
+""", unsafe_allow_html=True)
 
+st.markdown('<div class="main-title">DocuMind AI — Assistant PDF</div>', unsafe_allow_html=True)
+st.markdown('<div class="subtitle">Analyse de documents PDF par IA</div>', unsafe_allow_html=True)
 # --- Initialisation de la mémoire de la session ---
 if "vector_store" not in st.session_state:
     st.session_state.vector_store = None
@@ -111,3 +146,12 @@ Réponse :"""
 
                 # Sauvegarder la réponse dans l'historique
                 st.session_state.messages.append({"role": "assistant", "content": answer})
+if st.session_state.vector_store and not st.session_state.messages:
+    st.info("Votre document est prêt ! Essayez une de ces questions :")
+    col1, col2, col3 = st.columns(3)
+    if col1.button("📝 Résume ce document"):
+        suggested = "Fais-moi un résumé clair et structuré de ce document."
+    elif col2.button("💡 Quels sont les points clés ?"):
+        suggested = "Quels sont les points clés ou informations principales à retenir ?"
+    elif col3.button("💰 Chiffres ou dates importants"):
+        suggested = "Quels sont les chiffres, coûts ou dates importants mentionnés ?"                

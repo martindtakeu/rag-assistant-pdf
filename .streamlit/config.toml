@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#4F46E5"          # Bleu-violet moderne (Indigo)
+backgroundColor = "#0F172A"       # Fond sombre élégant (Slate)
+secondaryBackgroundColor = "#1E293B"  # Fond de la barre latérale
+textColor = "#F8FAFC"             # Texte blanc cassé lisible
+font = "sans serif"
